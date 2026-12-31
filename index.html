@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drone Portrait Show</title>
+<meta name="claude:search" content="A drone light show generator. Upload a portrait and enter a name to watch thousands of 3D lights form a globe, the face, the name and fireworks, then save an image or video.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="sky"></canvas>
+<main id="home">
+ <h1>YOUR FACE.<br>WRITTEN IN THE STARS.</h1>
+ <p>Transform your portrait into an extraordinary drone light show.</p>
+ <div class="row"><button class="gold" id="create">CREATE YOUR DRONE SHOW</button><button id="demo">WATCH DEMO</button></div>
+</main>
+<section id="studio" hidden>
+ <label id="drop" tabindex="0"><img id="prev" alt="Your portrait" hidden><span id="hint">Drop a photo here or tap to choose (JPG, PNG, WEBP)</span><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+ <p id="err" role="alert"></p>
+ <label>Enter Your Name<input id="name" maxlength="14" placeholder="Ayan"></label>
+ <label>Drone light color<input id="color" type="color" value="#5ee7ff"></label>
+ <label>Show duration<select id="dur"><option value="0.7">Short</option><option value="1" selected>Normal</option><option value="1.5">Long</option></select></label>
+ <label>Animation intensity<input id="power" type="range" min="0.3" max="2" step="0.1" value="1"></label>
+ <div class="row"><button class="gold" id="start">Start show</button><button id="back">Back</button></div>
+</section>
+<div id="panel" hidden>
+ <progress id="bar" max="1" value="0"></progress>
+ <div class="row"><button id="play">Pause show</button><button id="replay">Replay show</button><button id="full">Fullscreen</button><button id="sound">Sound off</button></div>
+ <div class="row" id="end" hidden><button class="gold" id="img">Download image</button><button class="gold" id="vid">Download video</button><button id="again">Create another show</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script></body></html>
